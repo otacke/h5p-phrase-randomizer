@@ -129,7 +129,9 @@ export default class Wheel {
 
         this.oldIndex = targetIndex;
         this.scrollTo({
-          index: targetIndex, noAnimation: true, noFocus: params.noFocus,
+          index: targetIndex,
+          noAnimation: true,
+          noFocus: params.noFocus,
         });
 
         params.onDone?.();
