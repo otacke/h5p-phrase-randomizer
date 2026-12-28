@@ -1,4 +1,5 @@
 import Util from '@services/util.js';
+import { sanitizePreviousState } from '@services/sanitize.js';
 import Dictionary from '@services/dictionary.js';
 import Jukebox from '@services/jukebox.js';
 import PhraseRandomizer from '@scripts/h5p-phrase-randomizer.js';
@@ -7,6 +8,21 @@ import Randomizer from '@components/randomizer.js';
 import FoundSolutionsList from '@components/found-solutions-list.js';
 
 import AudioClick from '@audio/click.mp3';
+
+/** @constant {object} PREVIOUS_STATE_SCHEMA Schema for sanitizing the previous state. */
+const PREVIOUS_STATE_SCHEMA = {
+  attemptsLeft: 'number',
+  viewState: 'number',
+  message: 'string',
+  randomizer: {
+    positions: ['number'],
+  },
+  foundSolutions: [{
+    labels: [(label) => Util.toPlainText(label)],
+    style: (style) => ['found', 'not-found'].includes(style) ? style : undefined,
+  }],
+  wrongAnswers: [(answer) => Util.toPlainText(answer)],
+};
 
 /**
  * Mixin containing methods for initializing the content.
@@ -152,7 +168,7 @@ export default class Initialization {
     this.fillJukebox();
 
     // Retrieve previous state
-    this.previousState = this.extras?.previousState || {};
+    this.previousState = sanitizePreviousState(this.extras?.previousState, PREVIOUS_STATE_SCHEMA) ?? {};
     this.viewState = this.previousState.viewState ??
       PhraseRandomizer.VIEW_STATES.task;
     this.wasAnswerGiven = Object.keys(this.previousState).length > 0;
