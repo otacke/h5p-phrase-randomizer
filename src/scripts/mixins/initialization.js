@@ -96,7 +96,7 @@ export default class Initialization {
         }
 
         segment.options = segment.options.map((option) => {
-          option = Util.purifyHTML(option);
+          option = Util.toPlainText(option);
           return option;
         });
 

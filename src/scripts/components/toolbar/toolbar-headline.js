@@ -12,7 +12,7 @@ export default class ToolbarHeadline {
     this.dom = document.createElement('div');
     this.dom.classList.add('h5p-phrase-randomizer-headline');
     if (params.text) {
-      this.dom.innerText = Util.purifyHTML(params.text);
+      this.dom.innerText = Util.toPlainText(params.text);
     }
   }
 
